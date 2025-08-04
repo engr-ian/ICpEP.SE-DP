@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICpEP.SE Frame Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f0f2f5;
+      color: #333;
+      padding: 0 1rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 1rem 0;
+      background-color: #004aad;
+      color: white;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 1rem;
+    }
+
+    .frame-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      background-color: #e0e0e0;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+
+    #frameCanvas {
+      width: 100%;
+      touch-action: none;
+      cursor: move;
+    }
+
+    input[type="file"] {
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .btn {
+      background-color: #004aad;
+      color: white;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover {
+      background-color: #003580;
+    }
+
+    #captionSlide {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: #e6f0ff;
+      border-left: 4px solid #004aad;
+      border-radius: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 200px;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      font-size: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Frame Your ICpEP.SE Spirit</h1>
+  </header>
+  <div class="container">
+    <div class="frame-preview">
+      <canvas id="frameCanvas" width="800" height="800"></canvas>
+    </div>
+
+    <input type="file" id="imageInput" accept="image/*">
+    <button class="btn" onclick="downloadImage()">Download</button>
+
+    <div id="captionSlide">
+      <h3>Suggested Caption <button class="btn" onclick="copyCaption()">Copy</button></h3>
+      <textarea id="captionText" readonly>
+𝐖𝐞 𝐝𝐨𝐧'𝐭 𝐣𝐮𝐬𝐭 𝐀𝐃𝐀𝐏𝐓 𝐭𝐨 𝐭𝐡𝐞 𝐟𝐮𝐭𝐮𝐫𝐞—𝐰𝐞 𝐁𝐔𝐈𝐋𝐃 𝐢𝐭. 🔧💻
+
+𝘐 𝘢𝘮 [Name], 𝘧𝘳𝘰𝘮 [Year & Section], 𝘱𝘳𝘰𝘶𝘥𝘭𝘺 𝘸𝘦𝘢𝘳𝘪𝘯𝘨 𝘵𝘩𝘦 𝘣𝘢𝘯𝘯𝘦𝘳 𝘰𝘧 𝗜𝗖𝗽𝗘𝗣.𝗦𝗘 - 𝗕𝗦𝗨 𝗕𝘂𝘀𝘁𝗼𝘀 𝗖𝗵𝗮𝗽𝘁𝗲𝗿, 𝘸𝘦 𝘳𝘪𝘴𝘦 𝘢𝘴 𝘧𝘶𝘵𝘶𝘳𝘦 𝘦𝘯𝘨𝘪𝘯𝘦𝘦𝘳𝘴 𝘳𝘦𝘢𝘥𝘺 𝘵𝘰 𝘤𝘰𝘥𝘦, 𝘤𝘳𝘦𝘢𝘵𝘦, 𝘢𝘯𝘥 𝘤𝘰𝘯𝘲𝘶𝘦𝘳. 𝘛𝘩𝘪𝘴 𝘪𝘴𝘯'𝘵 𝘫𝘶𝘴𝘵 𝘢 𝘥𝘪𝘴𝘱𝘭𝘢𝘺 𝘱𝘩𝘰𝘵𝘰, 𝘪𝘵'𝘴 𝘢 𝘮𝘢𝘳𝘬 𝘰𝘧 𝘸𝘩𝘰 𝘸𝘦 𝘢𝘳𝘦: 𝘥𝘳𝘪𝘷𝘦𝘯, 𝘱𝘢𝘴𝘴𝘪𝘰𝘯𝘢𝘵𝘦, 𝘢𝘯𝘥 𝘱𝘶𝘳𝘱𝘰𝘴𝘦-𝘧𝘪𝘭𝘭𝘦𝘥.
+
+𝗙𝗿𝗮𝗺𝗲 𝗹𝗶𝗻𝗸:
+#ICpEP.SE #EngineerTheFuture #DPBlast #ProudCpE
+      </textarea>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('frameCanvas');
+    const ctx = canvas.getContext('2d');
+    let frameImage = new Image();
+    let uploadedImage = new Image();
+    let dragging = false;
+    let offsetX, offsetY;
+    let imgX = 0, imgY = 0, imgScale = 1;
+
+    frameImage.src = 'frame.png';
+    frameImage.onload = drawCanvas;
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (uploadedImage.src) {
+        ctx.drawImage(uploadedImage, imgX, imgY, uploadedImage.width * imgScale, uploadedImage.height * imgScale);
+      }
+      ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
+    }
+
+    document.getElementById('imageInput').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        uploadedImage = new Image();
+        uploadedImage.onload = function () {
+          // Fit the image to the canvas
+          const ratio = Math.max(canvas.width / uploadedImage.width, canvas.height / uploadedImage.height);
+          imgScale = ratio;
+          imgX = (canvas.width - uploadedImage.width * ratio) / 2;
+          imgY = (canvas.height - uploadedImage.height * ratio) / 2;
+          drawCanvas();
+          document.getElementById('captionSlide').style.display = 'block';
+        }
+        uploadedImage.src = event.target.result;
+      }
+      if (file) reader.readAsDataURL(file);
+    });
+
+    canvas.addEventListener('mousedown', function (e) {
+      dragging = true;
+      offsetX = e.offsetX - imgX;
+      offsetY = e.offsetY - imgY;
+    });
+
+    canvas.addEventListener('mouseup', function () {
+      dragging = false;
+    });
+
+    canvas.addEventListener('mousemove', function (e) {
+      if (dragging) {
+        imgX = e.offsetX - offsetX;
+        imgY = e.offsetY - offsetY;
+        drawCanvas();
+      }
+    });
+
+    function downloadImage() {
+      const link = document.createElement('a');
+      link.download = 'framed-photo.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    }
+
+    function copyCaption() {
+      const caption = document.getElementById('captionText');
+      caption.select();
+      document.execCommand('copy');
+    }
+  </script>
+</body>
+
+</html>
